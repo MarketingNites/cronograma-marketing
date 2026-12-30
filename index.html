@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Calendario de marketing</title>
-<meta name="claude:search" content="Calendario editorial y planner de marketing en español. Se agregan, editan, mueven y eliminan publicaciones, campañas, acciones de comarketing, promociones, ferias, capacitaciones, efemérides y cumpleaños, por día y por canal, con alertas, colores a elección por filtro y control de merchandising para ferias. Verde profundo y lima sobre blanco; similar a un content calendar o cronograma de redes.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap">
 <style>
@@ -168,6 +168,7 @@ textarea{height:auto;min-height:74px;padding:11px 13px;resize:vertical}
 .pr{display:grid;grid-template-columns:22px minmax(0,1fr) 74px auto;gap:10px;align-items:center;font-weight:400}
 .pr input[type=number]{height:42px}
 #err{color:var(--red);font-weight:600}
+#llave{border-radius:22px;width:min(420px,calc(100vw - 24px))}
 #side,#colors{margin:0 0 0 auto;height:100%;max-height:none;width:min(430px,100vw)}
 #side[open],#colors[open]{display:flex;flex-direction:column}
 #side .hh,#colors .hh{padding:18px 20px 10px}
@@ -205,10 +206,12 @@ textarea{height:auto;min-height:74px;padding:11px 13px;resize:vertical}
    <div class="g3"><label>Dirección de entrega<input id="addr" name="addr" autocomplete="off"></label><label>Transporte y seguimiento<input id="track" name="track" autocomplete="off"></label></div></div>
   <label>Notas<textarea id="notes" name="notes"></textarea></label>
   <label class="ck"><input type="checkbox" id="yearly" name="yearly">Se repite todos los años</label>
+  <p id="quien" style="font-size:14px;color:var(--mut)" hidden></p>
   <p id="err" role="alert" hidden></p>
 </div><div class="ft"><button type="button" class="pill" id="del">Eliminar</button><button type="button" class="pill" id="dup">Duplicar</button><button class="pill dark g" id="save">Guardar</button></div></form></dialog>
 
 <dialog id="side" aria-label="Notificaciones"><div class="hh"><h2>Notificaciones</h2><button class="round" id="sx" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div><div id="al"></div></dialog>
+<dialog id="llave" aria-labelledby="lt"><form id="lf" style="padding:28px;display:grid;gap:14px"><h2 id="lt" style="font-size:25px;font-weight:600;letter-spacing:-.02em">Entrar al calendario</h2><p id="lp" style="color:var(--mut)">Se pide una sola vez en cada navegador.</p><label>Tu nombre<input id="lyo" maxlength="40" autocomplete="name"></label><label>Clave del equipo<input id="lk" type="password" autocomplete="off"></label><p id="le" role="alert" style="color:var(--red);font-weight:600" hidden></p><button class="pill dark" style="justify-content:center">Entrar</button></form></dialog>
 <dialog id="colors" aria-label="Colores"><div class="hh"><h2>Colores</h2><button class="round" id="cx" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div><div id="cl"></div></dialog>
 <datalist id="paleta"></datalist>
 <div id="toasts" popover="manual" role="status"></div>
@@ -235,157 +238,6 @@ textarea{height:auto;min-height:74px;padding:11px 13px;resize:vertical}
 <symbol id="i-cumple" viewBox="0 0 24 24"><path d="M4 20v-7h16v7zM4 16c3 2 5-2 8 0s5-2 8 0M12 13V9M12 6V5"/></symbol>
 </defs></svg>
 
-<script type="application/json" id="datos">[
-{"id": "cu7d99adce", "kind": "cumple", "title": "Yanina Salas", "start": "2026-01-01", "end": "2026-01-01", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu60efefb5", "kind": "cumple", "title": "Cristian Vila", "start": "2026-01-06", "end": "2026-01-06", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu93b4b3e3", "kind": "cumple", "title": "Mariano Fachino", "start": "2026-01-30", "end": "2026-01-30", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu54e1ed28", "kind": "cumple", "title": "Emiliano Quitllet", "start": "2026-01-31", "end": "2026-01-31", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cuc50638bf", "kind": "cumple", "title": "Eliané Rivero", "start": "2026-02-13", "end": "2026-02-13", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cufedbc9a1", "kind": "cumple", "title": "Geraldine Fermani", "start": "2026-02-18", "end": "2026-02-18", "ch": ["whatsapp"], "time": ""},
-{"id": "cu18d7930f", "kind": "cumple", "title": "Celina García", "start": "2026-02-22", "end": "2026-02-22", "ch": ["whatsapp"], "time": ""},
-{"id": "cu22d395dc", "kind": "cumple", "title": "Yemina Abraham", "start": "2026-02-26", "end": "2026-02-26", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu46604447", "kind": "cumple", "title": "Yasmín Andermarch", "start": "2026-03-05", "end": "2026-03-05", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cua4f1780f", "kind": "cumple", "title": "Romina Moreno", "start": "2026-03-06", "end": "2026-03-06", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu32b4b85a", "kind": "cumple", "title": "Raúl Sotomayor", "start": "2026-03-11", "end": "2026-03-11", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu49149c2b", "kind": "cumple", "title": "Lorena Gómez", "start": "2026-03-12", "end": "2026-03-12", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu7bcfca04", "kind": "cumple", "title": "Martin Cornejo", "start": "2026-04-05", "end": "2026-04-05", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu696f3adf", "kind": "cumple", "title": "Fernanda Moles", "start": "2026-05-10", "end": "2026-05-10", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cud229852d", "kind": "cumple", "title": "Evelina De Castro", "start": "2026-05-22", "end": "2026-05-22", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu3b55c87c", "kind": "cumple", "title": "Valeria Gonzalez", "start": "2026-05-23", "end": "2026-05-23", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu24bfc740", "kind": "cumple", "title": "Marcelo Díaz", "start": "2026-05-25", "end": "2026-05-25", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu3f44c275", "kind": "cumple", "title": "Marcelo Bonacossa", "start": "2026-05-29", "end": "2026-05-29", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cuff3d63dc", "kind": "cumple", "title": "Joaquín Martinez", "start": "2026-06-28", "end": "2026-06-28", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu813b59c1", "kind": "cumple", "title": "Mauro Prossetti", "start": "2026-07-09", "end": "2026-07-09", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cuae2038c9", "kind": "cumple", "title": "Ornella Marchese", "start": "2026-07-13", "end": "2026-07-13", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu38a40b4b", "kind": "cumple", "title": "Daniela Kobryniec", "start": "2026-07-26", "end": "2026-07-26", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu2c99b7eb", "kind": "cumple", "title": "Daiana Gigena", "start": "2026-07-30", "end": "2026-07-30", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu654c6da9", "kind": "cumple", "title": "Natacha Manzitti", "start": "2026-08-06", "end": "2026-08-06", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu22f59130", "kind": "cumple", "title": "Javier Corvalán", "start": "2026-08-07", "end": "2026-08-07", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu1faf5847", "kind": "cumple", "title": "Huilen Iriart", "start": "2026-08-17", "end": "2026-08-17", "ch": ["whatsapp"], "time": ""},
-{"id": "cu3c7cdc6a", "kind": "cumple", "title": "Griselda Demonte", "start": "2026-08-22", "end": "2026-08-22", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu4ddad329", "kind": "cumple", "title": "Ayelén Mauri", "start": "2026-08-23", "end": "2026-08-23", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu0178b2e5", "kind": "cumple", "title": "Rosario Cobos", "start": "2026-08-29", "end": "2026-08-29", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cub6624cd4", "kind": "cumple", "title": "Florencia Contreras", "start": "2026-09-02", "end": "2026-09-02", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu877ab918", "kind": "cumple", "title": "Tomás Guiñazú", "start": "2026-09-10", "end": "2026-09-10", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cudfea03f9", "kind": "cumple", "title": "Karina Vitale", "start": "2026-09-13", "end": "2026-09-13", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cue1e62958", "kind": "cumple", "title": "Carolina Rodriguez", "start": "2026-09-19", "end": "2026-09-19", "ch": ["whatsapp"], "time": ""},
-{"id": "cu63dfbdb4", "kind": "cumple", "title": "Mariela Bonello", "start": "2026-09-25", "end": "2026-09-25", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu02230387", "kind": "cumple", "title": "Enzo Gonzalez", "start": "2026-10-14", "end": "2026-10-14", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cucc28de05", "kind": "cumple", "title": "Marcelo Lucero", "start": "2026-10-16", "end": "2026-10-16", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cub6b5401e", "kind": "cumple", "title": "Sol Menendez, Valentina Navarta y Bianca Dominguez", "start": "2026-10-30", "end": "2026-10-30", "ch": ["whatsapp"], "time": ""},
-{"id": "cua751d8d4", "kind": "cumple", "title": "Alejandro Porro", "start": "2026-11-01", "end": "2026-11-01", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cued862ef8", "kind": "cumple", "title": "Valentina Pérez", "start": "2026-11-27", "end": "2026-11-27", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu780b8c04", "kind": "cumple", "title": "Carolina Baldoni", "start": "2026-11-29", "end": "2026-11-29", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cuae1ce202", "kind": "cumple", "title": "Juan Pablo Perdomo", "start": "2026-12-14", "end": "2026-12-14", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu8119116b", "kind": "cumple", "title": "Ángeles Antunez", "start": "2026-12-20", "end": "2026-12-20", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu4ded4f01", "kind": "cumple", "title": "Daniel Fernandez", "start": "2026-12-23", "end": "2026-12-23", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu7ea25590", "kind": "cumple", "title": "Daniela Buiatti", "start": "2026-12-27", "end": "2026-12-27", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu497a29b5", "kind": "cumple", "title": "Camila Dimarco", "start": "2026-12-31", "end": "2026-12-31", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "ef891549dc", "kind": "efem", "title": "Día de los Enamorados", "start": "2026-02-14", "end": "2026-02-14", "ch": [], "time": "", "yearly": true},
-{"id": "ef37062979", "kind": "efem", "title": "Día Internacional del Guía de Turismo", "start": "2026-02-21", "end": "2026-02-21", "ch": [], "time": "", "yearly": true},
-{"id": "ef3a87561f", "kind": "efem", "title": "Día de la Mujer", "start": "2026-03-08", "end": "2026-03-08", "ch": [], "time": "", "yearly": true},
-{"id": "ef9a4b6234", "kind": "efem", "title": "Día Mundial del Agua", "start": "2026-03-22", "end": "2026-03-22", "ch": [], "time": "", "yearly": true},
-{"id": "ef5d487c14", "kind": "efem", "title": "Día del Malbec", "start": "2026-04-17", "end": "2026-04-17", "ch": [], "time": "", "yearly": true},
-{"id": "ef85d2c33b", "kind": "efem", "title": "Día de la Tierra", "start": "2026-04-22", "end": "2026-04-22", "ch": [], "time": "", "yearly": true},
-{"id": "efc6cbe74b", "kind": "efem", "title": "Día del Agente de Viajes", "start": "2026-04-27", "end": "2026-04-27", "ch": [], "time": "", "yearly": true},
-{"id": "ef5c94a76c", "kind": "efem", "title": "Día del Animal", "start": "2026-04-29", "end": "2026-04-29", "ch": [], "time": "", "yearly": true},
-{"id": "efacf6355d", "kind": "efem", "title": "Día del Amigo", "start": "2026-07-20", "end": "2026-07-20", "ch": [], "time": "", "yearly": true},
-{"id": "ef614b13ee", "kind": "efem", "title": "Día del Patrono Santiago (Mendoza)", "start": "2026-07-25", "end": "2026-07-25", "ch": [], "time": "", "yearly": true},
-{"id": "ef3ea348dd", "kind": "efem", "title": "Día del Turismo", "start": "2026-09-27", "end": "2026-09-27", "ch": [], "time": "", "yearly": true},
-{"id": "effa0a72d4", "kind": "efem", "title": "Día del Hombre", "start": "2026-11-19", "end": "2026-11-19", "ch": [], "time": "", "yearly": true},
-{"id": "ef38051be3", "kind": "efem", "title": "Nochebuena", "start": "2026-12-24", "end": "2026-12-24", "ch": [], "time": "", "yearly": true},
-{"id": "ef5ac8f288", "kind": "efem", "title": "Pascua", "start": "2026-04-05", "end": "2026-04-05", "ch": [], "time": ""},
-{"id": "ef3d068685", "kind": "efem", "title": "Pascua", "start": "2027-03-28", "end": "2027-03-28", "ch": [], "time": ""},
-{"id": "ef3655de00", "kind": "efem", "title": "Día del Padre", "start": "2026-06-21", "end": "2026-06-21", "ch": [], "time": ""},
-{"id": "eff30c43ad", "kind": "efem", "title": "Día del Padre", "start": "2027-06-20", "end": "2027-06-20", "ch": [], "time": ""},
-{"id": "ef99825957", "kind": "efem", "title": "Día de la Madre", "start": "2026-10-18", "end": "2026-10-18", "ch": [], "time": ""},
-{"id": "ef4c1d42db", "kind": "efem", "title": "Día de la Madre", "start": "2027-10-17", "end": "2027-10-17", "ch": [], "time": ""},
-{"id": "feddab90b1", "kind": "feriado", "title": "Año Nuevo", "start": "2026-01-01", "end": "2026-01-01", "ch": [], "time": ""},
-{"id": "fedda208a5", "kind": "feriado", "title": "Carnaval", "start": "2026-02-16", "end": "2026-02-17", "ch": [], "time": ""},
-{"id": "fef310c618", "kind": "feriado", "title": "Día no laborable", "start": "2026-03-23", "end": "2026-03-23", "ch": [], "time": ""},
-{"id": "fe6bbc78a1", "kind": "feriado", "title": "Día de la Memoria", "start": "2026-03-24", "end": "2026-03-24", "ch": [], "time": ""},
-{"id": "fe12e8b880", "kind": "feriado", "title": "Malvinas", "start": "2026-04-02", "end": "2026-04-02", "ch": [], "time": ""},
-{"id": "fe9e2670ac", "kind": "feriado", "title": "Viernes Santo", "start": "2026-04-03", "end": "2026-04-03", "ch": [], "time": ""},
-{"id": "fe6e7dee7a", "kind": "feriado", "title": "Día del Trabajador", "start": "2026-05-01", "end": "2026-05-01", "ch": [], "time": ""},
-{"id": "feacbcb4cc", "kind": "feriado", "title": "Revolución de Mayo", "start": "2026-05-25", "end": "2026-05-25", "ch": [], "time": ""},
-{"id": "fee166d0f8", "kind": "feriado", "title": "Güemes", "start": "2026-06-15", "end": "2026-06-15", "ch": [], "time": ""},
-{"id": "fe703d6ad4", "kind": "feriado", "title": "Día de la Bandera", "start": "2026-06-20", "end": "2026-06-20", "ch": [], "time": ""},
-{"id": "fe34e6e1ea", "kind": "feriado", "title": "Día de la Independencia", "start": "2026-07-09", "end": "2026-07-09", "ch": [], "time": ""},
-{"id": "fe3810f734", "kind": "feriado", "title": "Día no laborable", "start": "2026-07-10", "end": "2026-07-10", "ch": [], "time": ""},
-{"id": "fe467c8e4d", "kind": "feriado", "title": "San Martín", "start": "2026-08-17", "end": "2026-08-17", "ch": [], "time": ""},
-{"id": "feb7b560b5", "kind": "feriado", "title": "Diversidad Cultural", "start": "2026-10-12", "end": "2026-10-12", "ch": [], "time": ""},
-{"id": "fee2c59a1e", "kind": "feriado", "title": "Soberanía Nacional", "start": "2026-11-23", "end": "2026-11-23", "ch": [], "time": ""},
-{"id": "fed0514887", "kind": "feriado", "title": "Día no laborable", "start": "2026-12-07", "end": "2026-12-07", "ch": [], "time": ""},
-{"id": "fe3cb6bce7", "kind": "feriado", "title": "Inmaculada Concepción", "start": "2026-12-08", "end": "2026-12-08", "ch": [], "time": ""},
-{"id": "fe8f8f10cb", "kind": "feriado", "title": "Navidad", "start": "2026-12-25", "end": "2026-12-25", "ch": [], "time": ""},
-{"id": "fe6c24736c", "kind": "feriado", "title": "Año Nuevo", "start": "2027-01-01", "end": "2027-01-01", "ch": [], "time": ""},
-{"id": "fe9ff5e304", "kind": "feriado", "title": "Carnaval", "start": "2027-02-08", "end": "2027-02-09", "ch": [], "time": ""},
-{"id": "fef52c1f07", "kind": "feriado", "title": "Día de la Memoria", "start": "2027-03-24", "end": "2027-03-24", "ch": [], "time": ""},
-{"id": "fe3596960f", "kind": "feriado", "title": "Jueves Santo (no laborable)", "start": "2027-03-25", "end": "2027-03-25", "ch": [], "time": ""},
-{"id": "fe1c35061e", "kind": "feriado", "title": "Viernes Santo", "start": "2027-03-26", "end": "2027-03-26", "ch": [], "time": ""},
-{"id": "fe19ff9e9e", "kind": "feriado", "title": "Malvinas", "start": "2027-04-02", "end": "2027-04-02", "ch": [], "time": ""},
-{"id": "fe64f0fc8a", "kind": "feriado", "title": "Día del Trabajador", "start": "2027-05-01", "end": "2027-05-01", "ch": [], "time": ""},
-{"id": "fec456d809", "kind": "feriado", "title": "Revolución de Mayo", "start": "2027-05-25", "end": "2027-05-25", "ch": [], "time": ""},
-{"id": "fe3f68ada9", "kind": "feriado", "title": "Día de la Bandera", "start": "2027-06-20", "end": "2027-06-20", "ch": [], "time": ""},
-{"id": "fe3ce9e333", "kind": "feriado", "title": "Güemes", "start": "2027-06-21", "end": "2027-06-21", "ch": [], "time": ""},
-{"id": "fe4b5f4383", "kind": "feriado", "title": "Día de la Independencia", "start": "2027-07-09", "end": "2027-07-09", "ch": [], "time": ""},
-{"id": "fef72fb4a9", "kind": "feriado", "title": "San Martín", "start": "2027-08-16", "end": "2027-08-16", "ch": [], "time": ""},
-{"id": "fee3747bd6", "kind": "feriado", "title": "Diversidad Cultural", "start": "2027-10-11", "end": "2027-10-11", "ch": [], "time": ""},
-{"id": "fee7fd825b", "kind": "feriado", "title": "Soberanía Nacional", "start": "2027-11-20", "end": "2027-11-20", "ch": [], "time": ""},
-{"id": "feb2429cc2", "kind": "feriado", "title": "Inmaculada Concepción", "start": "2027-12-08", "end": "2027-12-08", "ch": [], "time": ""},
-{"id": "fead02ee81", "kind": "feriado", "title": "Navidad", "start": "2027-12-25", "end": "2027-12-25", "ch": [], "time": ""},
-{"id": "cafad04db0", "kind": "camp", "title": "Semana Nites", "start": "2026-03-09", "end": "2026-03-15", "ch": [], "time": ""},
-{"id": "caba292aa7", "kind": "camp", "title": "Preventa Club Med Nieve", "start": "2026-03-24", "end": "2026-03-27", "ch": [], "time": ""},
-{"id": "ca114fe72c", "kind": "camp", "title": "Promo Majestic Costa Mujeres", "start": "2026-03-12", "end": "2026-03-31", "ch": [], "time": ""},
-{"id": "ca9e1458dc", "kind": "camp", "title": "Aniversario Nites: 20 años", "start": "2026-04-06", "end": "2026-04-12", "ch": [], "time": ""},
-{"id": "ca71c8be4d", "kind": "camp", "title": "Semanas Riu-Nites", "start": "2026-04-13", "end": "2026-04-26", "ch": [], "time": ""},
-{"id": "cac68a164f", "kind": "camp", "title": "Peru Week", "start": "2026-04-21", "end": "2026-05-02", "ch": [], "time": ""},
-{"id": "ca40cca9f8", "kind": "camp", "title": "Hot Nites", "start": "2026-05-11", "end": "2026-05-17", "ch": [], "time": ""},
-{"id": "cabd67e79b", "kind": "camp", "title": "Travel Sale", "start": "2026-08-24", "end": "2026-08-31", "ch": [], "time": ""},
-{"id": "caccf901eb", "kind": "camp", "title": "Cyber Nites", "start": "2026-11-02", "end": "2026-11-08", "ch": [], "time": ""},
-{"id": "ca735a089c", "kind": "camp", "title": "Black Nites", "start": "2026-11-24", "end": "2026-12-07", "ch": [], "time": ""},
-{"id": "ca743401cd", "kind": "capac", "title": "Cruceros", "start": "2026-03-04", "end": "2026-03-04", "ch": [], "time": "14:00"},
-{"id": "ca7235bcf4", "kind": "capac", "title": "Arajet", "start": "2026-03-16", "end": "2026-03-16", "ch": [], "time": "14:00"},
-{"id": "ca549ece06", "kind": "capac", "title": "Webinar Civitatis", "start": "2026-03-19", "end": "2026-03-19", "ch": [], "time": "14:00"},
-{"id": "ca09aad971", "kind": "capac", "title": "Turks & Caicos", "start": "2026-05-21", "end": "2026-05-21", "ch": [], "time": "14:00"},
-{"id": "cacdef2884", "kind": "capac", "title": "Argentina Luna Llena", "start": "2026-05-27", "end": "2026-05-27", "ch": [], "time": "14:00"},
-{"id": "ca37f47d57", "kind": "capac", "title": "Tips para venta Orlando", "start": "2026-06-09", "end": "2026-06-09", "ch": [], "time": "14:00"},
-{"id": "caa98c847e", "kind": "capac", "title": "Vipac Perú", "start": "2026-06-10", "end": "2026-06-10", "ch": [], "time": "14:00"},
-{"id": "caeb7ae16b", "kind": "capac", "title": "Destino Aruba", "start": "2026-06-16", "end": "2026-06-16", "ch": [], "time": "14:00"},
-{"id": "cadf73f85c", "kind": "capac", "title": "África", "start": "2026-06-17", "end": "2026-06-17", "ch": [], "time": "11:00"},
-{"id": "cabff435be", "kind": "capac", "title": "Destino Panamá", "start": "2026-06-18", "end": "2026-06-18", "ch": [], "time": "14:00"},
-{"id": "cac7e57288", "kind": "capac", "title": "Canadá", "start": "2026-06-23", "end": "2026-06-23", "ch": [], "time": "14:00"},
-{"id": "ca1e055c9c", "kind": "capac", "title": "Fernando de Noronha", "start": "2026-07-01", "end": "2026-07-01", "ch": [], "time": "14:00"},
-{"id": "ev6e2cdb27", "kind": "evento", "title": "Call Panamá", "start": "2026-01-08", "end": "2026-01-08", "ch": [], "time": "14:00"},
-{"id": "eva4bff4c1", "kind": "evento", "title": "Nites cumple 20 años", "start": "2026-04-06", "end": "2026-04-06", "ch": [], "time": ""},
-{"id": "ev96bcadb5", "kind": "evento", "title": "Nites Travel Lab", "start": "2026-08-19", "end": "2026-08-19", "ch": [], "time": ""},
-{"id": "ev29508dad", "kind": "evento", "title": "Fiesta de Fin de Año Nites", "start": "2026-11-06", "end": "2026-11-06", "ch": [], "time": ""},
-{"id": "fe88f7f9b5", "kind": "feria", "title": "FITUR 2026", "start": "2026-01-21", "end": "2026-01-25", "ch": [], "time": "", "place": "Madrid"},
-{"id": "fe9d743c04", "kind": "feria", "title": "ECTU 2026 (marzo)", "start": "2026-03-12", "end": "2026-03-12", "ch": [], "time": "", "place": ""},
-{"id": "fea86a6195", "kind": "feria", "title": "Brand USA Travel Week", "start": "2026-03-16", "end": "2026-03-18", "ch": [], "time": "", "place": "Río de Janeiro"},
-{"id": "fed923351d", "kind": "feria", "title": "IPW 2026", "start": "2026-05-17", "end": "2026-05-21", "ch": [], "time": "", "place": ""},
-{"id": "fe738aa22c", "kind": "feria", "title": "Congreso FAEVYT 2026", "start": "2026-05-28", "end": "2026-05-29", "ch": [], "time": "", "place": ""},
-{"id": "fe01a431d2", "kind": "feria", "title": "FIT 2026", "start": "2026-09-26", "end": "2026-09-29", "ch": [], "time": "", "place": "Buenos Aires"},
-{"id": "fe87ac6f99", "kind": "feria", "title": "ECTU 2026 (noviembre)", "start": "2026-11-12", "end": "2026-11-12", "ch": [], "time": "", "place": "Buenos Aires"},
-{"id": "fe3236ef8b", "kind": "feria", "title": "AMAVYT 2026", "start": "2026-11-13", "end": "2026-11-13", "ch": [], "time": "", "place": ""},
-{"id": "fe072646b1", "kind": "feria", "title": "FITUR 2027", "start": "2027-01-20", "end": "2027-01-24", "ch": [], "time": "", "place": "IFEMA, Madrid", "notes": "Fecha publicada por la organización. Falta confirmar si Nites participa."},
-{"id": "fe312ff9ff", "kind": "feria", "title": "WTM Latin America 2027", "start": "2027-04-13", "end": "2027-04-15", "ch": [], "time": "", "place": "Expo Center Norte, São Paulo", "notes": "Fecha publicada por la organización. Falta confirmar si Nites participa."},
-{"id": "fe8e98cf84", "kind": "feria", "title": "IPW 2027", "start": "2027-05-02", "end": "2027-05-06", "ch": [], "time": "", "place": "New Orleans", "notes": "Fecha publicada por la organización. Falta confirmar si Nites participa."},
-{"id": "fe719b9ed7", "kind": "feria", "title": "FIT 2027", "start": "2027-10-02", "end": "2027-10-05", "ch": [], "time": "", "place": "La Rural, Buenos Aires", "notes": "Fecha publicada por la organización. Falta confirmar si Nites participa."},
-{"id": "cud25135a0", "kind": "cumple", "title": "Leticia Schroder", "start": "2027-02-02", "end": "2027-02-02", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu2807c049", "kind": "cumple", "title": "Pablo Giorno", "start": "2027-02-09", "end": "2027-02-09", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cub75b70a6", "kind": "cumple", "title": "Natalia Gerardi", "start": "2027-03-01", "end": "2027-03-01", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu7a69dca0", "kind": "cumple", "title": "Vanesa Di Paolo", "start": "2026-03-06", "end": "2026-03-06", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu1dda7bed", "kind": "cumple", "title": "Leticia Grigor", "start": "2027-04-20", "end": "2027-04-20", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu2a6b7a8a", "kind": "cumple", "title": "Valeria Mazzocchi", "start": "2027-04-26", "end": "2027-04-26", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cufdbce7b7", "kind": "cumple", "title": "Martín Agüero", "start": "2027-06-15", "end": "2027-06-15", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cuec9f8207", "kind": "cumple", "title": "Mauricio Serra", "start": "2027-07-25", "end": "2027-07-25", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cub31131aa", "kind": "cumple", "title": "Luciano Bagnato", "start": "2027-10-04", "end": "2027-10-04", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu5aff2a36", "kind": "cumple", "title": "Cristian Paz", "start": "2027-10-06", "end": "2027-10-06", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu81dd21e2", "kind": "cumple", "title": "Valentina Navarta", "start": "2027-10-30", "end": "2027-10-30", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cu0152e71a", "kind": "cumple", "title": "Bianca Dominguez", "start": "2027-10-30", "end": "2027-10-30", "ch": ["whatsapp"], "time": "", "yearly": true},
-{"id": "cua583eee0", "kind": "cumple", "title": "Eric Parlante", "start": "2027-12-26", "end": "2027-12-26", "ch": ["whatsapp"], "time": "", "yearly": true}
-]</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -402,6 +254,7 @@ const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s);
 const mesHoy=()=>plus(lun(now()),6).slice(0,7);
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('calmkt-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('calmkt-'+k,JSON.stringify(v))}catch{}}};
 
+const API='/api/calendario';let yo=ls.get('yo','');
 let base=[],over=new Map(),cfg={},db=null,ready=false,local=false,view='crono',ym=mesHoy(),off=new Set(ls.get('off',[])),q='',edit=null,shown=new Set(),downloads=null;
 const all=()=>{const m=new Map(base.map(x=>[x.id,x]));over.forEach((v,k)=>v.deleted?m.delete(k):m.set(k,v));return[...m.values()].filter(x=>KIND[x.kind]&&okDate(x.start)).map(x=>({...x,end:okDate(x.end)&&x.end>=x.start?x.end:x.start,ch:Array.isArray(x.ch)?x.ch.filter(c=>CH[c]):[]}))};
 const byId=id=>all().find(x=>x.id===id);
@@ -470,15 +323,16 @@ function actAlert(ev){const b=ev.target.closest('[data-act]');if(!b)return;const
   if(x==='ver'){$('side').close();b.closest('.t')?.remove();return abrir(a.it)}
   if(x==='paso')return paso(a.it.id,a.step,true);if(x==='hecho')return guardar({...a.it,status:'Hecho'});
   const g=ls.get('ign',{}),h=now();for(const k in g)if(g[k]<h)delete g[k];g[a.id]=x==='ok'?'9999':h;ls.set('ign',g);if(x==='manana')shown.delete(a.id);alertas()}
-function aviso(t,f,b='Deshacer'){const T=$('toasts');T.querySelector('.msg')?.remove();const e=document.createElement('div');e.className='t msg';e.innerHTML=`<b>${esc(t)}</b>${f?`<div><button>${b}</button></div>`:''}`;if(f)e.querySelector('button').onclick=()=>{e.remove();f()};T.append(e);top2();setTimeout(()=>e.remove(),8000)}
+function aviso(t,f,b='Deshacer',ms=8000){const T=$('toasts');T.querySelector('.msg')?.remove();const e=document.createElement('div');e.className='t msg';e.innerHTML=`<b>${esc(t)}</b>${f?`<div><button>${b}</button></div>`:''}`;if(f)e.querySelector('button').onclick=()=>{e.remove();f()};T.append(e);top2();setTimeout(()=>e.remove(),ms)}
 
 // ---------- guardado
 async function put(id,v){const prev=over.get(id);v?over.set(id,v):over.delete(id);draw();
   if(local){ls.set('items',[...over]);return true}
-  try{const d=db.doc('items/'+id);v?await d.set(v):await d.delete();return true}catch(e){prev?over.set(id,prev):over.delete(id);draw();aviso('No se pudo guardar. Revisá si tenés permiso para editar o probá de nuevo.');return false}}
+  try{const d=db.doc('items/'+id);v?await d.set(v):await d.delete();return true}catch(e){if(e.code==='conflicto'){aviso('Otra persona cambió esta tarjeta recién. Cerrala y abrila de nuevo para ver la versión actual.');return false}prev?over.set(id,prev):over.delete(id);draw();aviso('No se pudo guardar. Revisá si tenés permiso para editar o probá de nuevo.');return false}}
+const sinV=v=>{if(!v)return v;const o={...v};delete o._v;return o};
 const puede=()=>ready||(aviso('Todavía se están cargando los cambios guardados. Probá en unos segundos.'),false);
-async function guardar(it,msg='Guardado'){if(!puede())return false;const prev=over.get(it.id),v=JSON.parse(JSON.stringify(it));if(!await put(it.id,v))return false;aviso(msg,()=>put(it.id,prev));return true}
-async function borrar(it){if(!puede())return false;const prev=over.get(it.id),b=base.some(x=>x.id===it.id);if(!await put(it.id,b?{deleted:true}:null))return false;aviso(`Se eliminó “${it.title.slice(0,60)}”`,()=>put(it.id,prev));return true}
+async function guardar(it,msg='Guardado'){if(!puede())return false;const prev=over.get(it.id),v=JSON.parse(JSON.stringify(it));if(API){v.by=yo;v.at=Date.now()}if(!await put(it.id,v))return false;aviso(msg,()=>put(it.id,sinV(prev)));return true}
+async function borrar(it){if(!puede())return false;const prev=over.get(it.id),b=base.some(x=>x.id===it.id);if(!await put(it.id,b?{deleted:true}:null))return false;aviso(`Se eliminó “${it.title.slice(0,60)}”`,()=>put(it.id,sinV(prev)));return true}
 function paso(id,i,on){const it=byId(id);if(it)guardar({...it,steps:pasos(it).map((s,j)=>({days:s.days,done:j===i?on:s.done}))},on?'Paso marcado como listo':'Paso pendiente de nuevo')}
 
 // ---------- colores por filtro
@@ -510,7 +364,7 @@ function porTipo(){$('mer').hidden=kindSel()!=='feria'}
 function llenar(it){for(const k of TXT)$(k).value=it[k]??'';$('k-'+it.kind).checked=true;for(const c in CH)$('c-'+c).checked=!!it.ch?.includes(c);$('yearly').checked=!!it.yearly;const s=pasos({start:'2027-01-01',steps:it.steps});s.forEach((x,i)=>{$('sd-'+i).checked=x.done;$('sn-'+i).value=x.days});porTipo()}
 function leer(){const f=$('ff'),o={...(edit||{}),kind:kindSel(),ch:Object.keys(CH).filter(c=>$('c-'+c).checked),yearly:$('yearly').checked};for(const k of TXT)o[k]=$(k).value.trim();if(!o.end)o.end=o.start;if(o.kind==='feria')o.steps=STEPS.map(([,n],i)=>({done:$('sd-'+i).checked,days:$('sn-'+i).value===''?n:Math.max(0,+$('sn-'+i).value)}));return o}
 const nuevoId=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function abrir(it,nuevo){edit=nuevo?null:it;$('ft').textContent=nuevo?'Agregar al calendario':'Editar';$('del').hidden=$('dup').hidden=!!nuevo;$('err').hidden=true;llenar(it);if(!$('form').open)$('form').showModal();document.querySelector('.fb').scrollTop=0;if(nuevo)$('title').focus();if($('toasts').childElementCount){$('toasts').querySelectorAll('[data-a]').forEach(e=>e.remove())}}
+function abrir(it,nuevo){edit=nuevo?null:it;$('ft').textContent=nuevo?'Agregar al calendario':'Editar';$('del').hidden=$('dup').hidden=!!nuevo;$('err').hidden=true;$('quien').hidden=nuevo||!it.at;$('quien').textContent=it.at?`Última edición: ${it.by||'sin nombre'}, ${momento(it.at)}`:'';llenar(it);if(!$('form').open)$('form').showModal();document.querySelector('.fb').scrollTop=0;if(nuevo)$('title').focus();if($('toasts').childElementCount){$('toasts').querySelectorAll('[data-a]').forEach(e=>e.remove())}}
 const nuevo=(d,c)=>abrir({kind:c?'pub':d&&view!=='ferias'?'evento':view==='ferias'?'feria':'pub',start:d||now(),end:d||now(),ch:c?[c]:[],time:'',status:'Pendiente'},true);
 $('ff').onsubmit=async e=>{e.preventDefault();const o=leer(),x=!o.title?'Escribí un título.':!okDate(o.start)?'Elegí la fecha.':o.end<o.start?'La fecha “Hasta” tiene que ser igual o posterior a “Desde”.':o.link&&!/^https?:\/\//.test(o.link)?'El enlace tiene que empezar con https://':'';
   $('err').hidden=!x;$('err').textContent=x;if(x){$('err').scrollIntoView({block:'nearest'});return}
@@ -547,19 +401,41 @@ $('csv').onclick=async()=>{const y=ym.slice(0,4),cel=s=>{s=String(s??'');if(/^[=
 let an=0;const anchoRO=new ResizeObserver(()=>{const w=M.clientWidth<640;if(w!==an){an=w;draw()}});anchoRO.observe(M);
 let ult=now();setInterval(()=>{if(now()!==ult){ult=now();if(!$('form').open)draw()}else alertas()},60000);
 
+// ---------- datos compartidos del equipo (solo si hay dirección en API)
+function remoto(){let v='',st=null,pend=0,sec=0,clave=ls.get('clave',''),cola=Promise.resolve();const subs=[],S=t=>$('sync').textContent=t,OK='Compartido con el equipo';
+  const pedir=async b=>{const x=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({clave,...b})});if(!x.ok)throw Error('red');const j=await x.json();if(j.error){const e=Error(j.error);e.code=j.error;e.j=j;throw e}return j};
+  const emitir=f=>f.p==='items'?f.cb({docs:st.items.map(i=>({id:i.id,data:()=>i})),metadata:{fromCache:false}}):f.cb({exists:!!st.config[f.p],data:()=>st.config[f.p]});
+  const aplicar=j=>{if(j.items){st=j;v=j.v;subs.forEach(emitir)}S(OK)};
+  let nueva=false;
+  const modo=n=>{nueva=n;$('lt').textContent=n?'Elegí la clave del equipo':'Entrar al calendario';$('lp').textContent=n?'Sos la primera persona en entrar. Inventá una clave de 8 caracteres o más y pasásela a tu equipo. No uses una contraseña que ya tengas en otro lado.':'Se pide una sola vez en cada navegador.';$('lk').type=n?'text':'password'};
+  const entrar=m=>{$('le').hidden=!m;$('le').textContent=m||'';$('lyo').value=yo;if(!$('llave').open)$('llave').showModal()};
+  const leer=async()=>{if(pend||dr||!clave)return;const n=sec;try{const j=await pedir({op:'leer',v});if(!pend&&!dr&&n===sec)aplicar(j);return true}catch(e){if(e.code==='clave'){clave='';ls.set('clave','');entrar('La clave no es correcta.')}else{S('Sin conexión. Reintentando…');if($('llave').open)entrar('No se pudo conectar. Probá de nuevo en un momento.')}return false}};
+  const mandar=cambios=>{pend++;sec++;S('Guardando…');const t=cola.then(()=>pedir({op:'guardar',cambios}));cola=t.catch(()=>{});return t.then(j=>{pend--;if(!pend)aplicar(j)},e=>{pend--;S(OK);if(e.j?.items)aplicar(e.j);if(e.code==='clave')entrar('La clave cambió. Volvé a ingresarla.');throw e})};
+  // lo que se había cargado antes solo en este navegador
+  const viejos=()=>{const it=ls.get('items',[]);if(!Array.isArray(it)||!it.length)return;aviso(`Hay ${it.length} cambio${it.length>1?'s':''} que cargaste antes y ${it.length>1?'están':'está'} solo en este navegador.`,async()=>{const c=it.map(([id,x])=>({id,valor:!x||x.deleted?null:{...sinV(x),by:yo,at:Date.now()}}));for(const[k,n]of[['col','config/colores'],['cfg','config/alertas']]){const x=ls.get(k,null);if(x&&Object.keys(x).length&&!st.config[n])c.push({id:n,valor:x})}
+    try{await mandar(c);ls.set('items-subidos',it);ls.set('items',[]);aviso('Listo, ya los ve todo el equipo')}catch{aviso('No se pudieron subir. Recargá la página y probá de nuevo.')}},'Compartirlos con el equipo',60000)};
+  $('llave').addEventListener('cancel',e=>e.preventDefault());
+  $('lf').onsubmit=async e=>{e.preventDefault();clave=$('lk').value.trim();yo=$('lyo').value.trim();if(!clave)return entrar('Escribí la clave.');if(nueva){if(clave.length<8){clave='';return entrar('Tiene que tener 8 caracteres o más.')}try{await pedir({op:'crear'})}catch(e){if(e.code==='ya'){modo(false);clave='';return entrar('Otra persona ya eligió la clave. Pedísela e ingresala acá.')}clave='';return entrar('No se pudo conectar. Probá de nuevo en un momento.')}modo(false)}S('Conectando…');if(await leer()){ls.set('clave',clave);ls.set('yo',yo);$('lk').value='';$('llave').close();viejos()}};
+  if(clave)leer().then(x=>x&&viejos());else{S('Falta la clave del equipo');pedir({op:'hay'}).then(j=>{modo(!j.hay);entrar()},()=>{entrar('No se pudo conectar. Recargá la página.')})}
+  // consulta cada 30 s; tras 10 min sin uso espera a que vuelvas, para no gastar el cupo del servidor
+  let uso=Date.now(),ulti=Date.now();const refrescar=()=>{ulti=Date.now();leer()},activo=()=>{uso=Date.now();if(uso-ulti>30000)refrescar()};
+  setInterval(()=>{if(!document.hidden&&Date.now()-uso<6e5)refrescar()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)activo()});for(const e of['pointerdown','keydown','pointermove'])addEventListener(e,activo,{passive:true});
+  const sub=p=>cb=>{const f={p,cb};subs.push(f);if(st)emitir(f)};
+  return{doc:p=>{const id=p.replace(/^items\//,'');return{set:x=>mandar([{id,valor:x}]),delete:()=>mandar([{id,valor:null}]),onSnapshot:sub(p)}},collection:p=>({onSnapshot:sub(p)})}}
+
 // ---------- arranque
 const v0=ls.get('view','crono');view=['crono','mes','ferias'].includes(v0)?v0:'crono';
 const estado=()=>({view,ym,d:$('form').open?leer():null,id:edit?.id||null});window.claude?.hot?.snapshot(estado);
 async function start(h){h=h||{};if(h.ym){ym=h.ym;view=h.view||view}
-  base=JSON.parse($('datos').textContent);
+  base=[];
   pintar();draw();if(ym===mesHoy())irA(now());if(h.d){const it=h.id?byId(h.id):null;abrir(h.d,!h.id);if(h.id)edit=it||{id:h.id}}
   const T=setTimeout(()=>{if(!ready)$('sync').textContent='La conexión está tardando. Por ahora se puede consultar, no guardar.'},10000);
   const uso=async n=>{try{return await window.claude?.use?.(n)||null}catch{return null}};
-  uso('downloads').then(d=>{d=d||{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};downloads=d;$('csv').hidden=!d});db=await uso('db');
+  uso('downloads').then(d=>{d=d||{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}};downloads=d;$('csv').hidden=!d});db=await uso('db');if(!db&&API){clearTimeout(T);db=remoto()}
   if(!db){clearTimeout(T);local=ready=true;over=new Map(ls.get('items',[]));cfg=ls.get('cfg',{});col=limpio(ls.get('col',{}));pintar();$('sync').textContent='Los cambios se guardan solo en este navegador';return draw()}
   db.doc('config/alertas').onSnapshot(s=>{cfg=s.exists?{...s.data()}:{};if(ready)alertas()},()=>{});
   db.doc('config/colores').onSnapshot(s=>{if($('colors').open)return;col=limpio(s.exists?s.data():{});guardado={...col};pintar()},()=>{});
-  db.collection('items').onSnapshot(s=>{clearTimeout(T);over=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));if(!s.metadata?.fromCache)ready=true;$('sync').textContent=ready?'Cambios guardados para el equipo':'Conectando…';draw()},()=>{clearTimeout(T);$('sync').textContent='Sin conexión: se puede consultar, no guardar. Recargá la página.'})}
+  db.collection('items').onSnapshot(s=>{clearTimeout(T);over=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));if(!s.metadata?.fromCache)ready=true;if(!API)$('sync').textContent=ready?'Cambios guardados para el equipo':'Conectando…';draw()},()=>{clearTimeout(T);$('sync').textContent='Sin conexión: se puede consultar, no guardar. Recargá la página.'})}
 // si el entorno no responde, arranca igual
 let ya=false;const una=h=>{if(!ya){ya=true;start(h)}},H=window.claude?.hot;if(H?.ready){H.ready(una);setTimeout(una,1500)}else una(H?.data);
 }
