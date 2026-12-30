@@ -45,7 +45,7 @@ header{background-color:var(--pale);background-image:linear-gradient(#0a352909 1
 <header>
   <div class="top"><h1>Calendario de marketing</h1><span id="sync" role="status">Conectando…</span>
     <button class="round" id="csv" aria-label="Descargar en CSV" title="Descargar en CSV" hidden><svg class="i"><use href="#i-down"/></svg></button>
-    <button class="round" id="bell" aria-label="Ver alertas"><svg class="i"><use href="#i-bell"/></svg><span id="count" hidden></span></button>
+    <button class="round" id="bell" aria-label="Ver notificaciones"><svg class="i"><use href="#i-bell"/></svg><span id="count" hidden></span></button>
     <button class="pill dark" id="add">Agregar <span><svg class="i"><use href="#i-plus"/></svg></span></button></div>
   <div class="bar"><h2 id="month"></h2>
     <button class="round" id="prev" aria-label="Mes anterior"><svg class="i"><use href="#i-left"/></svg></button>
@@ -176,6 +176,8 @@ textarea{height:auto;min-height:74px;padding:11px 13px;resize:vertical}
 .cr{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}.cr label{flex:1;font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px}.cr input[type=color]{width:56px;height:40px;padding:4px;cursor:pointer;flex:none}
 .cr button{min-height:40px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .a{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+#al h3{font-size:14px;font-weight:600;color:var(--mut);padding-top:14px}
+.a small{font-size:13px;color:var(--mut)}.a.old b{font-weight:500}
 .a b{font-weight:600;font-size:16px}
 .a .u{color:var(--red);font-weight:600}
 .a p{color:var(--mut)}
@@ -206,7 +208,7 @@ textarea{height:auto;min-height:74px;padding:11px 13px;resize:vertical}
   <p id="err" role="alert" hidden></p>
 </div><div class="ft"><button type="button" class="pill" id="del">Eliminar</button><button type="button" class="pill" id="dup">Duplicar</button><button class="pill dark g" id="save">Guardar</button></div></form></dialog>
 
-<dialog id="side" aria-label="Alertas"><div class="hh"><h2>Alertas</h2><button class="round" id="sx" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div><div id="al"></div></dialog>
+<dialog id="side" aria-label="Notificaciones"><div class="hh"><h2>Notificaciones</h2><button class="round" id="sx" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div><div id="al"></div></dialog>
 <dialog id="colors" aria-label="Colores"><div class="hh"><h2>Colores</h2><button class="round" id="cx" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div><div id="cl"></div></dialog>
 <datalist id="paleta"></datalist>
 <div id="toasts" popover="manual" role="status"></div>
@@ -438,23 +440,32 @@ function irA(d){const e=$('main').querySelector(`[data-d="${d}"]`);$('main').scr
 
 // ---------- alertas
 const wd=it=>it.warn!==undefined&&it.warn!==''?+it.warn:cfg[it.kind]??WARN[it.kind];
-function lista(){const h=now(),r=[],ig=ls.get('ign',{}),hm=p2(new Date().getHours())+':'+p2(new Date().getMinutes());
+function lista(todo){const h=now(),r=[],ig=ls.get('ign',{}),hm=p2(new Date().getHours())+':'+p2(new Date().getMinutes());
   if(cfg.merch!==-1)for(const it of ferias()){if(it.end<h)continue;const s=pasos(it),i=s.findIndex(x=>!x.done);if(i<0)continue;const n=dif(h,s[i].due);if(n>(cfg.merch??7))continue;const at=s.filter(x=>!x.done&&x.due<h).length,de=s[3];
     r.push({id:`m-${it.id}-${i}`,o:-100+n,it,step:i,u:n<0,t:`Merchandising para ${it.title}`,p:`${s[i].t}: ${n<0?'venció el '+fd(s[i].due):n===0?'vence hoy':'vence '+cuando(n)}.${at>1?` Hay ${at} pasos atrasados.`:''}${i<3?` Despacho límite: ${fd(de.due)}.`:''} La feria empieza ${cuando(dif(h,it.start))}.`})}
   for(const{it,s}of occ(h,plus(h,31))){const w=wd(it),n=dif(h,s);if(w<0||n<0||n>w||it.status==='Hecho')continue;let id=`e-${it.id}-${s}`,p=`${n===0?'Hoy':n===1?'Mañana':cuando(n)[0].toUpperCase()+cuando(n).slice(1)}, ${fd(s)}${it.time?' a las '+it.time:''}. ${NOTA[it.kind]}`,u=false;
     if(n===0){id+='-hoy';if(it.time){const m=t=>+t.slice(0,2)*60+ +t.slice(3),q=m(it.time)-m(hm);if(q<=15){id+='-ya';u=true;p=(q>0?`Faltan ${q} minutos`:'Era a las '+it.time)+`. ${NOTA[it.kind]}`}}}
     r.push({id,o:n,it,u,t:(it.kind==='cumple'?'Cumpleaños: ':it.kind==='pub'&&it.ch.length?it.ch.map(c=>CH[c]).join(', ')+': ':'')+it.title,p})}
-  return r.filter(a=>!(ig[a.id]>=h)).sort((a,b)=>a.o-b.o)}
+  return r.filter(a=>todo||!(ig[a.id]>=h)).sort((a,b)=>a.o-b.o)}
 const btns=a=>`<button data-act="ver">Ver</button>${a.step!==undefined?'<button data-act="paso">Marcar listo</button>':a.it.kind==='pub'?'<button data-act="hecho">Ya se publicó</button>':''}<button data-act="manana">Recordar mañana</button><button data-act="ok">Descartar</button>`;
 let A=[];
-function alertas(){A=lista();$('count').hidden=!A.length;$('count').textContent=A.length;$('bell').setAttribute('aria-label',`Ver alertas (${A.length})`);document.title=(A.length?`(${A.length}) `:'')+'Calendario de marketing';
+// historial: todo aviso que apareció queda guardado en este navegador
+let hist=ls.get('hist',[]);if(!Array.isArray(hist))hist=[];
+function anotar(){const ya=new Set(hist.map(x=>x.id)),n=lista(true).filter(a=>!ya.has(a.id));if(!n.length)return;hist=[...n.map(a=>({id:a.id,t:a.t,p:a.p,i:a.it.id,at:Date.now()})),...hist].slice(0,200);ls.set('hist',hist)}
+const momento=t=>{const d=new Date(t);return fd(iso(d))+' a las '+p2(d.getHours())+':'+p2(d.getMinutes())};
+function anteriores(){const act=new Set(A.map(a=>a.id)),viva=new Set(lista(true).map(a=>a.id)),ig=ls.get('ign',{}),h=now(),v=hist.filter(x=>x&&x.id&&!act.has(x.id));if(!v.length)return'<p style="padding:8px 0 14px">Las notificaciones que descartes o que ya pasaron van a quedar acá.</p>';
+  return v.map(x=>{const e=ig[x.id]==='9999'?'Descartada':ig[x.id]>=h?'Vuelve mañana':'Resuelta o pasada';return `<div class="a old" data-h="${esc(x.id)}"><b>${esc(x.t)}</b><p>${esc(x.p)}</p><small>Avisó el ${momento(x.at)}. ${e}.</small><div>${byId(x.i)?'<button data-hv>Ver</button>':''}${viva.has(x.id)?'<button data-hr>Volver a pendientes</button>':''}</div></div>`}).join('')+'<button class="pill" id="hclear" style="margin:14px 0">Borrar historial</button>'}
+function actHist(e){if(e.target.closest('#hclear')){const act=new Set(lista(true).map(a=>a.id));hist=hist.filter(x=>act.has(x.id));ls.set('hist',hist);return drawSide()}
+  const b=e.target.closest('[data-hv],[data-hr]');if(!b)return;const x=hist.find(y=>y.id===b.closest('[data-h]').dataset.h);if(!x)return;
+  if('hv' in b.dataset){const it=byId(x.i);$('side').close();return it&&abrir(it)}const g=ls.get('ign',{});delete g[x.id];ls.set('ign',g);alertas()}
+function alertas(){A=lista();if(ready)anotar();$('count').hidden=!A.length;$('count').textContent=A.length;$('bell').setAttribute('aria-label',`Ver notificaciones (${A.length})`);document.title=(A.length?`(${A.length}) `:'')+'Calendario de marketing';
   const h=now(),f=ferias().find(x=>x.end>=h),s=f&&pasos(f),i=s?s.findIndex(x=>!x.done):-1;$('strip').hidden=!f||view==='ferias';
   if(f){const n=dif(h,f.start);$('s1').textContent=n>0?`${f.title} ${cuando(n)}`:`${f.title} en curso`;$('s2').textContent=i<0?'El merchandising está completo.':`Próximo paso: ${s[i].t.toLowerCase()}, ${s[i].due<h?'vencido desde el':'hasta el'} ${fd(s[i].due)}.${i<3?` El envío tiene que salir antes del ${fd(s[3].due)}.`:''}`}
   if($('side').open)drawSide();
   if(!ready)return;const max=innerWidth<640||innerHeight<600?1:3,T=$('toasts');T.querySelectorAll('[data-a]').forEach(e=>{if(!A.some(a=>a.id===e.dataset.a))e.remove()});
   for(const a of A)if(!shown.has(a.id)&&T.querySelectorAll('[data-a]').length<max){shown.add(a.id);const e=document.createElement('div');e.className='t';e.dataset.a=a.id;e.innerHTML=`<b class="${a.u?'u':''}">${esc(a.t)}</b><p>${esc(a.p)}</p><div>${btns(a)}</div>`;T.append(e);top2()}}
 const top2=()=>{const T=$('toasts');try{T.hidePopover();}catch{}try{T.showPopover()}catch{}};
-function drawSide(){const ab=$('al').querySelector('details')?.open;$('al').innerHTML=(A.length?A.map(a=>`<div class="a" data-a="${esc(a.id)}"><b>${esc(a.t)}</b><p class="${a.u?'u':''}">${esc(a.p)}</p><div>${btns(a)}</div></div>`).join(''):'<p style="padding:16px 0">No hay alertas pendientes.</p>')+`<details${ab?' open':''}><summary>Cuándo avisar</summary><p style="margin-bottom:8px">Días de anticipación para todo el equipo. Cada evento puede tener su propio aviso.</p><form id="cfg">${[['merch','Pasos de merchandising',7],...Object.keys(KIND).map(k=>[k,KIND[k],WARN[k]])].map(([k,t,n])=>{const v=cfg[k]??n;return `<label><input type="checkbox" id="on-${k}" ${v>=0?'checked':''}>${t}<input type="number" id="n-${k}" min="0" max="31" value="${v>=0?v:n}" aria-label="Días antes: ${t}"></label>`}).join('')}<button class="pill dark" style="margin-top:10px">Guardar avisos</button></form></details>`}
+function drawSide(){const ab=$('al').querySelector('details')?.open;$('al').innerHTML=`<h3>Pendientes${A.length?' ('+A.length+')':''}</h3>`+(A.length?A.map(a=>`<div class="a" data-a="${esc(a.id)}"><b>${esc(a.t)}</b><p class="${a.u?'u':''}">${esc(a.p)}</p><div>${btns(a)}</div></div>`).join(''):'<p style="padding:16px 0">No hay notificaciones pendientes.</p>')+`<h3>Anteriores</h3>${anteriores()}<details${ab?' open':''}><summary>Cuándo avisar</summary><p style="margin-bottom:8px">Días de anticipación para todo el equipo. Cada evento puede tener su propio aviso.</p><form id="cfg">${[['merch','Pasos de merchandising',7],...Object.keys(KIND).map(k=>[k,KIND[k],WARN[k]])].map(([k,t,n])=>{const v=cfg[k]??n;return `<label><input type="checkbox" id="on-${k}" ${v>=0?'checked':''}>${t}<input type="number" id="n-${k}" min="0" max="31" value="${v>=0?v:n}" aria-label="Días antes: ${t}"></label>`}).join('')}<button class="pill dark" style="margin-top:10px">Guardar avisos</button></form></details>`}
 function actAlert(ev){const b=ev.target.closest('[data-act]');if(!b)return;const a=A.find(x=>x.id===b.closest('[data-a]').dataset.a);if(!a)return b.closest('[data-a]').remove();const x=b.dataset.act;
   if(x==='ver'){$('side').close();b.closest('.t')?.remove();return abrir(a.it)}
   if(x==='paso')return paso(a.it.id,a.step,true);if(x==='hecho')return guardar({...a.it,status:'Hecho'});
@@ -518,7 +529,7 @@ $('prev').onclick=()=>mover(-1);$('next').onclick=()=>mover(1);$('today').onclic
 $('tabs').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;ls.set('view',v);draw();$('main').scrollTop=0;$('main').scrollLeft=0;if(v==='crono'&&ym===mesHoy())irA(now())}};
 $('add').onclick=()=>nuevo();
 $('bell').onclick=()=>{drawSide();$('toasts').querySelectorAll('[data-a]').forEach(e=>e.remove());$('side').showModal()};$('sx').onclick=()=>$('side').close();$('side').onclick=e=>{if(e.target===$('side'))$('side').close()};
-$('al').addEventListener('click',actAlert);$('toasts').addEventListener('click',actAlert);
+$('al').addEventListener('click',e=>e.target.closest('.old,#hclear')?actHist(e):actAlert(e));$('toasts').addEventListener('click',actAlert);
 $('al').addEventListener('submit',async e=>{e.preventDefault();if(!puede())return;const c={},prev=cfg;for(const k of['merch',...Object.keys(KIND)])c[k]=$('on-'+k).checked?Math.min(31,Math.max(0,+$('n-'+k).value||0)):-1;cfg=c;if(local)ls.set('cfg',c);else try{await db.doc('config/alertas').set(c)}catch{cfg=prev;return aviso('No se pudieron guardar los avisos.')}alertas();aviso('Avisos guardados')});
 $('main').onclick=e=>{const t=e.target,c=t.closest('[data-id]');if(c){const it=byId(c.dataset.id);return it&&abrir(it)}const s=t.closest('[data-step]');if(s)return paso(s.dataset.f,+s.dataset.step,s.getAttribute('aria-pressed')!=='true');
   const g=t.closest('[data-go]');if(g){view='crono';const d=g.dataset.go;draw();return irA(d)}const n=t.closest('[data-new]');if(n)return nuevo(n.dataset.new);
